@@ -17,20 +17,10 @@ export default function App() {
   const [playerName, setPlayerName] = useState("");
 
   function addMember() {
-    if (selectedSport === "football" && playerName.length > 3) {
+    if (selectedSport && playerName.length > 3) {
       setTeams((Team) => ({
         ...Team,
-        football: [...Team[selectedSport], playerName],
-      }));
-    } else if (selectedSport === "basketball" && playerName.length > 3) {
-      setTeams((Team) => ({
-        ...Team,
-        basketball: [...Team[selectedSport], playerName],
-      }));
-    } else if (selectedSport === "tennis" && playerName.length > 3) {
-      setTeams((Team) => ({
-        ...Team,
-        tennis: [...Team[selectedSport], playerName],
+        [selectedSport]: [...Team[selectedSport], playerName.trim()],
       }));
     }
     setPlayerName("");
